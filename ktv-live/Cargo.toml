@@ -1,0 +1,16 @@
+[package]
+name = "ktv-live"
+version = "1.0.0"
+edition = "2021"
+
+# the PC tests use plain http only, so the PC needs no C compiler for ring
+[target.'cfg(unix)'.dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

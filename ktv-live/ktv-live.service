@@ -1,0 +1,13 @@
+[Unit]
+Description=K TV channel helper: opens TV channels faster (ktv-live)
+After=network.target
+
+[Service]
+ExecStart=/mnt/Userfs/home/ktv-live
+Restart=always
+RestartSec=2
+Nice=-5
+OOMScoreAdjust=800
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+# Draws K TV's screens on the graphics chip. app.js draws them itself while this isn't running.
+[Unit]
+Description=K TV screens
+After=westeros.service
+StartLimitIntervalSec=0
+
+[Service]
+Environment=XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=infomir-shell MALLOC_ARENA_MAX=2
+ExecStart=/mnt/Userfs/home/ktv-ui
+Restart=always
+RestartSec=1
+# if memory ever runs out this goes first: the browser can do without it
+OOMScoreAdjust=500
+
+[Install]
+WantedBy=multi-user.target

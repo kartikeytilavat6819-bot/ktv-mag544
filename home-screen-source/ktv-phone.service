@@ -1,0 +1,16 @@
+[Unit]
+Description=K TV phone remote on port 80 (home network only, no login): ktv-stream.rs, last part
+After=network.target
+
+[Service]
+ExecStart=/mnt/Userfs/home/ktv-stream phone
+# systemd always runs "nobody" as 65534; this box lists it as 993, hence the number. Port 80 is the only extra right it gets.
+User=65534
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

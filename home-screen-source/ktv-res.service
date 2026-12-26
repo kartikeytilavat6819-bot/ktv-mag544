@@ -1,0 +1,11 @@
+[Unit]
+Description=K TV: keep the UI resolution at 1920 (the page is laid out for 1920 x 1080; 1280 crops and zooms it)
+Before=stbapp-prepare.service westeros.service
+
+[Service]
+Type=oneshot
+# The firmware Settings menu (action.sh graphicres) can write 1280; it is only read at boot, so fixing it here always wins.
+ExecStart=/bin/sh -c '[ "$(fw_printenv -n graphicres 2>/dev/null)" = 1920 ] || fw_setenv graphicres 1920'
+
+[Install]
+WantedBy=multi-user.target

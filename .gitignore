@@ -1,0 +1,19 @@
+target/
+__pycache__/
+# yours alone: your provider's address and your box's own settings
+home-screen-source/js/config.js
+fw_env.txt
+# built programs
+ktv-ui/ktv-ui
+ktv-lane/ktv-lane.so
+ktv-live/ktv-live
+ktv-stream/ktv-stream
+tools/tools/drmshot
+# what the tools and tests leave behind
+plane.raw
+NUL
+ktv-ui/test/feed/run.*
+ktv-ui/test/feed/gpu.sh
+ktv-ui/test/trace.txt
+out/
+*.o

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>K TV</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="ui">
+  <canvas id="amb" width="1920" height="1080"></canvas>
+  <!-- Home / Movies / Series: billboard for the focused title, rows of posters below -->
+  <div id="browse" class="view">
+    <div id="bb">
+      <div id="bb-info"><div id="bb-title"></div><div id="bb-meta" class="meta"></div><div id="bb-prog"></div><div id="bb-desc"></div></div>
+    </div>
+    <div id="rows"></div><div id="rows-fade"></div>
+  </div>
+
+  <div id="lib" class="view">
+    <div id="lb-cats" class="col"></div>
+    <div id="lb-head"><div id="lb-lbl" class="lbl dim ell"></div><div id="lb-title"></div><div id="lb-meta" class="meta"></div></div>
+    <div id="lb-grid"></div><div id="lb-fade"></div>
+  </div>
+
+  <div id="detail" class="view">
+    
+    <div id="dt-info"><div id="dt-title"></div><div id="dt-meta" class="meta"></div><div id="dt-desc"></div><div id="dt-cast"></div><div id="dt-btns"></div></div>
+    <div id="dt-eps"><div id="dt-season"></div><div id="dt-list"><div id="dt-list-in"></div></div></div>
+  </div>
+
+  <div id="live" class="view">
+    <div id="lv-prev"></div>
+    <div id="lv-genres" class="col"></div>
+    <div id="lv-list" class="col"></div>
+    <div id="lv-info"></div>
+  </div>
+
+  <div id="guide" class="view">
+    <div id="gd-day"></div><div id="gd-ruler"></div>
+    <div id="gd-rows"></div><div id="gd-now"></div>
+  </div>
+
+  <div id="search" class="view">
+    <div id="sq"></div><div id="kb"></div>
+    <div id="sr"></div>
+  </div>
+
+  <div id="nav"><div id="logo">K TV</div><div id="tabs"></div><div id="clock"></div></div>
+</div>
+
+<div id="osd"><div id="osd-in">
+  <div id="osd-title"></div><div id="osd-sub"></div>
+  <div id="osd-bar"><div id="osd-fill"><div id="osd-knob"></div></div></div>
+  <div id="osd-times"><span id="osd-pos"></span><span id="osd-left"></span></div>
+  <div id="osd-next"></div>
+  <div id="osd-keys"></div>
+</div></div>
+<div id="skip"></div>
+<div id="upnext"></div>
+<div id="remind"></div>
+<div id="tracks"></div>
+<div id="mg"></div>
+<div id="num"><div id="num-d"></div><div id="num-n"></div></div>
+<div id="ss"><div class="ss-l" id="ss-a"></div><div class="ss-l" id="ss-b"></div><div id="ss-clock"></div><div id="ss-credit"></div></div>
+<div id="pin"></div>
+<div id="toast"></div>
+
+<script src="js/wallpapers.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

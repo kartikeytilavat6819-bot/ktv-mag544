@@ -1,0 +1,16 @@
+[package]
+name = "ktv-ui"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+ab_glyph = "0.2"
+zune-core = "0.5"
+zune-jpeg = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

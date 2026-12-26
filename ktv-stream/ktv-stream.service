@@ -1,0 +1,13 @@
+[Unit]
+Description=K TV film helper: fetches films over several connections and keeps minutes ready (ktv-stream.rs)
+After=network.target
+
+[Service]
+ExecStart=/mnt/Userfs/home/ktv-stream
+Restart=always
+RestartSec=2
+Nice=-5
+OOMScoreAdjust=800
+
+[Install]
+WantedBy=multi-user.target

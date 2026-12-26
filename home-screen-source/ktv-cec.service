@@ -1,0 +1,11 @@
+[Unit]
+Description=K TV CEC helper (wake/sleep the box when the TV switches to HDMI 2 or turns off)
+After=stbapp.service
+
+[Service]
+ExecStart=/bin/sh /mnt/Userfs/home/ktv-cec.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
