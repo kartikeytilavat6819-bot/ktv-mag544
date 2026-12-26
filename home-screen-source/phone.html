@@ -10,7 +10,7 @@
 <title>K TV</title>
 <link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
 <style>
-:root{--red:#f0202c;--dim:#ffffffb8;--ease:cubic-bezier(.3,1.25,.4,1);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
+:root{--red:#ff2d38;--dim:#ffffffb8;--ease:cubic-bezier(.3,1.25,.4,1);--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
 @supports (transition-timing-function:linear(0,1)){:root{--ease:linear(0,0.05,0.166,0.31,0.458,0.593,0.709,0.804,0.877,0.931,0.968,0.993,1.008,1.016,1.02,1.02,1.018,1.015,1.012,1.009,1.007,1.005,1.003,1.002,1.001,1,1)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#0a0a0f;color-scheme:dark}
@@ -30,11 +30,11 @@ svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 
 /* the colours of what is on, softly behind everything */
 #amb{position:fixed;inset:0;z-index:-1;overflow:hidden}
-#amb canvas{position:absolute;inset:-6%;width:112%;height:112%;opacity:0;transition:opacity 1.2s}
-#amb::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0f59,#0a0a0fa6 45%,#0a0a0fd9)}
+#amb canvas{position:absolute;inset:-15%;width:130%;height:130%;filter:blur(36px);opacity:0;transition:opacity 1.2s}
+#amb::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0f80,#0a0a0fa6 45%,#0a0a0fd9)}
 
 /* glass: blur, more colour, a bright rim on top and a soft one below */
-.glass{position:relative;background:linear-gradient(#ffffff26,#ffffff12);-webkit-backdrop-filter:blur(14px) saturate(2) brightness(.86);backdrop-filter:blur(14px) saturate(2) brightness(.86);box-shadow:0 10px 30px #0006,inset 0 2px 5px -1px #ffffff66,inset 0 -3px 7px -2px #ffffff40,inset 0 0 18px #ffffff12}
+.glass{position:relative;background:linear-gradient(#ffffff24,#ffffff10);-webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(.8);backdrop-filter:blur(16px) saturate(1.9) brightness(.8);box-shadow:0 10px 30px #0006,inset 0 2px 5px -1px #ffffff66,inset 0 -3px 7px -2px #ffffff40,inset 0 0 18px #ffffff12}
 .glass::before,.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,#ffffffd9,#ffffff33 26%,#ffffff1a 64%,#ffffff99);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 .soft{position:relative;background:#ffffff1c}  /* glass on glass: no second blur */
 .tap{transition:transform .5s var(--ease),background .25s}
@@ -55,7 +55,8 @@ main{animation:in .5s var(--ease)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px}
 .p{display:block;text-align:left;font-size:15px;line-height:1.25;min-width:0;transition:transform .5s var(--ease)}
 .p:active{transform:scale(.95);transition-duration:.12s}
-.p b{display:block;font-weight:600}.p .dim{font-size:13px}
+.p b{display:block;font-weight:600}.p .dim{display:block;font-size:13px}
+.grid{align-items:start}.grid .p b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical} /* "Harry Potter and the…": the second line tells them apart */
 .pic{display:block;position:relative;aspect-ratio:2/3;border-radius:16px;background:#ffffff14;overflow:hidden;margin-bottom:8px;box-shadow:0 8px 20px #0005,inset 0 0 0 1px #ffffff1f}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .bar{display:block;height:4px;border-radius:2px;background:#ffffff4d;overflow:hidden}
@@ -84,10 +85,19 @@ main{animation:in .5s var(--ease)}
 .field input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;-webkit-appearance:none;appearance:none}
 .field:focus-within{box-shadow:0 0 0 2px #ffffffb3}
 .field input::placeholder{color:var(--dim);opacity:1}
-input::-webkit-search-cancel-button{-webkit-appearance:none}
+
+/* categories */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:66px;border-radius:22px;padding:8px 18px;text-align:left;min-width:0}
+.tile b{font-weight:600;line-height:1.2}.tile .dim{font-size:13px}
+.seg{display:flex;border-radius:22px;padding:4px;margin-bottom:18px}
+.seg button{flex:1;min-height:38px;border-radius:18px;font-size:15px;font-weight:600;color:var(--dim)}
+.seg button[aria-pressed=true]{background:#ffffff33;color:#fff;box-shadow:inset 0 1px 1px #ffffff66}
+.foot{text-align:center;padding:26px 0}
+.ch{font-size:15px;font-weight:700}
 
 /* remote */
-#t-remote{--d:min(72vw,35svh,300px);display:flex;flex-direction:column;align-items:center;gap:20px}
+#t-remote{--d:min(70vw,32svh,310px);display:flex;flex-direction:column;align-items:center;gap:18px}
 #pad{width:var(--d);height:var(--d);border-radius:50%;position:relative;touch-action:none;transition:transform .5s var(--ease)}
 #pad button{position:absolute;display:grid;place-items:center;border-radius:50%;width:30%;height:30%}
 #pad button svg{width:30px;height:30px;transition:transform .5s var(--ease)}
@@ -95,9 +105,9 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 #pad .up{left:35%;top:0}#pad .down{left:35%;bottom:0}#pad .left{left:0;top:35%}#pad .right{right:0;top:35%}
 #pad .ok{inset:27%;width:46%;height:46%;font-size:22px;font-weight:600;background:#ffffff24;box-shadow:0 6px 18px #0004,inset 0 1px 0 #ffffff66}
 #pad .ok:active{background:#ffffff59}
-#keys{display:grid;grid-template-columns:repeat(3,min(21vw,9.2svh,84px));grid-auto-rows:min(21vw,9.2svh,84px);gap:14px min(7vw,28px)}
-#keys .k{border-radius:50%;display:grid;place-items:center}
-#keys svg{width:28px;height:28px}
+#keys{display:grid;grid-template-columns:repeat(3,min(21vw,8.8svh,84px));grid-auto-rows:min(21vw,8.8svh,84px);gap:14px min(7vw,28px)}
+#keys .k{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600}
+#keys svg{width:26px;height:26px}
 .vol{grid-row:1/3;grid-column:3;border-radius:42px;display:flex;flex-direction:column;overflow:hidden}
 .vol button,#more button{position:relative}
 .vol button{flex:1;display:grid;place-items:center;transition:background .25s}.vol button:active{background:#ffffff40}
@@ -107,23 +117,27 @@ input::-webkit-search-cancel-button{-webkit-appearance:none}
 
 /* floating dock */
 #dock{position:fixed;z-index:5;left:0;right:0;bottom:max(14px,calc(var(--bot) - 12px));margin:auto;max-width:520px;padding:0 16px;display:grid;gap:10px;pointer-events:none}
-#dock>*{pointer-events:auto}
+#dock>*{pointer-events:auto;position:relative}
+/* what scrolls away fades out at both ends, as in Apple's own apps */
+#dock::before,#edge{content:"";position:fixed;left:0;right:0;pointer-events:none}
+#dock::before{bottom:0;height:calc(130px + var(--bot));background:linear-gradient(#0a0a0f00,#0a0a0fd9 70%)}
+#edge{top:0;z-index:4;height:calc(var(--top) + 14px);background:linear-gradient(#0a0a0fe6 45%,#0a0a0f00);opacity:0}
+@supports (animation-timeline:scroll()){#edge{animation:edge linear both;animation-timeline:scroll(root);animation-range:0 70px}}@keyframes edge{to{opacity:1}}
+#mini,nav.glass{background:linear-gradient(#1c1c26cc,#14141cb3)}
 #mini{display:flex;align-items:center;border-radius:28px;height:60px;padding:0 6px 0 8px;animation:in .5s var(--ease)}
 #mini .o{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;height:100%}
 #mini .o .w{min-width:0;flex:1}
 #mini b{font-size:15px;font-weight:600;display:block}#mini .dim{font-size:13px;display:block}
 .th{width:32px;height:44px;border-radius:10px;overflow:hidden;background:#ffffff24;flex:none;display:grid;place-items:center;margin-left:6px}
 .th img{width:100%;height:100%;object-fit:cover}.th svg{width:20px;height:20px}
-.tabs{display:flex;gap:10px}
-nav{flex:1;display:flex;border-radius:33px;height:66px;padding:5px;position:relative}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;position:relative;border-radius:28px;transition:transform .5s var(--ease)}
+nav{display:flex;border-radius:33px;height:66px;padding:5px;position:relative}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;position:relative;border-radius:28px;transition:transform .5s var(--ease)}
 nav button:active{transform:scale(.92)}
-#lens{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/3);border-radius:28px;background:#ffffff2e;box-shadow:inset 0 1px 1px #ffffff8c,inset 0 -1px 1px #ffffff40,0 4px 14px #0004;transform:translateX(calc(var(--i,0)*100%));transition:transform .55s var(--ease),opacity .25s}
-#find{width:66px;height:66px}
-#find[aria-current]{background:#ffffff40}
+#lens{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/5);border-radius:28px;background:#ffffff2e;box-shadow:inset 0 1px 1px #ffffff8c,inset 0 -1px 1px #ffffff40,0 4px 14px #0004;transform:translateX(calc(var(--i,0)*100%));transition:transform .55s var(--ease),opacity .25s}
+#find[aria-current]{background:#ffffff4d}
 
 /* sheets */
-dialog{border:0;color:inherit;margin:auto auto 8px;width:calc(100% - 16px);max-width:544px;max-height:calc(100dvh - 16px - max(20px,var(--top)));padding:0;border-radius:46px;background:#1a1a22a6;-webkit-backdrop-filter:blur(34px) saturate(2);backdrop-filter:blur(34px) saturate(2);box-shadow:inset 0 0 0 1px #ffffff24,inset 0 2px 5px -1px #ffffff4d;overflow:hidden;transform:translateY(calc(100% + 16px));transition:transform .55s var(--ease),overlay .55s allow-discrete,display .55s allow-discrete;outline:0}
+dialog{border:0;color:inherit;margin:auto auto 8px;width:calc(100% - 16px);max-width:544px;max-height:calc(100dvh - 16px - max(20px,var(--top)));padding:0;border-radius:46px;background:#1a1a22c4;-webkit-backdrop-filter:blur(34px) saturate(2);backdrop-filter:blur(34px) saturate(2);box-shadow:inset 0 0 0 1px #ffffff24,inset 0 2px 5px -1px #ffffff4d;overflow:hidden;transform:translateY(calc(100% + 16px));transition:transform .55s var(--ease),overlay .55s allow-discrete,display .55s allow-discrete;outline:0}
 dialog[open]{transform:translateY(var(--y,0));display:flex;flex-direction:column}
 dialog.drag{transition:none}
 @starting-style{dialog[open]{transform:translateY(calc(100% + 16px))}}
@@ -132,7 +146,7 @@ dialog[open]::backdrop{background:#0008}
 @starting-style{dialog[open]::backdrop{background:#0000}}
 #grab{flex:none;height:34px;display:grid;place-items:center;touch-action:none;cursor:grab;position:relative;z-index:1}
 #grab i{width:40px;height:5px;border-radius:3px;background:#ffffff80}
-#body{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px}
+#body{outline:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px}
 #x{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px}
 .top{display:flex;gap:18px;align-items:flex-end;margin:0 0 20px;padding-right:44px}
 .top .pic{width:128px;flex:none;margin:0}
@@ -173,6 +187,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 <symbol id="i-home" viewBox="0 0 24 24"><path class="f" d="M11.2 3.3a1.3 1.3 0 0 1 1.6 0l7.7 6.2c.3.3.5.7.5 1.100V19a2 2 0 0 1-2 2h-3.500a1 1 0 0 1-1-1v-4.500h-5V20a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-8.400c0-.4.2-.8.5-1.100z"/></symbol>
 <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="4"/><circle cx="12" cy="8" r="2.200"/><path d="M12 13.500v.01M12 17v.01"/></symbol>
 <symbol id="i-live" viewBox="0 0 24 24"><rect x="2.500" y="6.500" width="19" height="13" rx="3.500"/><path d="M8 2.500l4 4 4-4"/></symbol>
+<symbol id="i-movies" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3.500"/><path d="M7.500 4v16M16.500 4v16M3 9h4.500M3 15h4.500M16.500 9H21M16.500 15H21"/></symbol>
+<symbol id="i-series" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="3.500"/><path d="M5.500 5.700h13M8 2.500h8"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.800"/><path d="M16 16l5 5"/></symbol>
 <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.800 6.800a7.500 7.500 0 1 0 10.400 0"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path class="f" d="M7 4.800v14.400a1.200 1.200 0 0 0 1.800 1l12-7.200a1.200 1.200 0 0 0 0-2l-12-7.200a1.200 1.200 0 0 0-1.800 1z"/></symbol>
@@ -192,13 +208,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M10 16.500a3 3 0 0 1 4 0M12 19.500v.01"/></symbol>
 </svg>
-<div id="amb" aria-hidden="true"></div>
+<div id="amb" aria-hidden="true"></div><div id="edge"></div>
 
-<header><div><h1 id="ti">K TV</h1><p id="st" class="dim ell" role="status">Connecting…</p></div><button id="pw" class="glass round tap" aria-label="Power and sleep timer"><svg><use href="#i-power"/></svg></button></header>
+<header><button id="bk" class="glass round tap" aria-label="All categories" hidden><svg><use href="#i-left"/></svg></button><div><h1 id="ti" class="ell">K TV</h1><p id="st" class="dim ell" role="status">Connecting…</p></div><button id="find" class="glass round tap" data-t="find" aria-label="Search"><svg><use href="#i-search"/></svg></button><button id="pw" class="glass round tap" aria-label="Power and sleep timer"><svg><use href="#i-power"/></svg></button></header>
 
 <section id="off" hidden></section>
 <div id="all">
 <main id="t-home"><div id="hero"></div><div id="rows"></div></main>
+<main id="t-movies" hidden></main>
+<main id="t-series" hidden></main>
 <main id="t-remote" hidden>
   <div id="pad" class="glass"></div>
   <div id="keys"></div>
@@ -206,23 +224,23 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 </main>
 <main id="t-live" hidden>
   <label class="glass field"><svg><use href="#i-search"/></svg><input id="cq" type="search" autocomplete="off" placeholder="Channel name or number" aria-label="Find a channel"></label>
-  <div id="cl"></div><div id="cend"></div>
+  <div id="cl"></div>
 </main>
 <main id="t-find" hidden>
   <form id="f"><label class="glass field"><svg><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" maxlength="30" placeholder="Movies, shows and channels" aria-label="Search movies, shows and channels"></label></form>
-  <div id="sr"></div>
+  <div id="sr"></div><div id="sl"></div>
 </main>
 </div>
 
 <div id="dock">
   <div id="mini" class="glass" hidden></div>
-  <div class="tabs"><nav class="glass" aria-label="Sections"><i id="lens"></i></nav><button id="find" class="glass round tap" data-t="find" aria-label="Search"><svg><use href="#i-search"/></svg></button></div>
+  <nav class="glass" aria-label="Sections"><i id="lens"></i></nav>
 </div>
-<dialog id="sheet"><div id="grab"><i></i></div><button id="x" class="soft round tap" aria-label="Close"><svg><use href="#i-x"/></svg></button><div id="body"></div></dialog>
+<dialog id="sheet"><div id="grab"><i></i></div><button id="x" class="soft round tap" aria-label="Close"><svg><use href="#i-x"/></svg></button><div id="body" tabindex="-1" autofocus></div></dialog>
 <div id="toast" class="rim" role="status"></div>
 
 <script>
-const $ = id => document.getElementById(id), TABS = { home: 'K TV', remote: 'Remote', live: 'Channels', find: 'Search' };
+const $ = id => document.getElementById(id), TABS = { home: 'K TV', movies: 'Movies', series: 'Series', live: 'Channels', remote: 'Remote', find: 'Search' };
 let S = {}, CH = [], cur = 'home', lost = 0, drag = false, timer, chain = Promise.resolve();
 const seen = {};
 
@@ -254,8 +272,8 @@ const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s /
 const mins = m => (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + m % 60 + ' min';
 let tt; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2200); }
 
-function send(c) { // one after another, so quick presses arrive in order
-  if (navigator.vibrate && c != 'hi') navigator.vibrate(8);
+function send(c, quiet) { // one after another, so quick presses arrive in order
+  if (navigator.vibrate && c != 'hi' && !quiet) navigator.vibrate(8);
   const u = '/c?' + encodeURIComponent(c).replace(/[!'()]/g, x => '%' + x.charCodeAt(0).toString(16));
   chain = chain.then(() => fetch(u, { headers: { 'X-KTV': '1' }, signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined })).catch(() => {});
   if (c != 'hi') { clearTimeout(timer); timer = setTimeout(poll, 80); }
@@ -266,7 +284,7 @@ async function poll() {
     try { S = await (await fetch('/s', { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined })).json(); lost = 0; } catch (e) { lost++; }
     if (!drag) draw();
   }
-  timer = setTimeout(poll, S.play || SH.mode == 'dt' ? 1000 : 1500);
+  timer = setTimeout(poll, Object.values(LS).some(L => L && L.busy) ? 250 : S.play || SH.mode == 'dt' ? 1000 : 1500);
 }
 function part(id, data, make) { // redraw a part only when its data changed, so scrolling isn't disturbed
   const j = JSON.stringify(data);
@@ -275,11 +293,15 @@ function part(id, data, make) { // redraw a part only when its data changed, so 
 }
 
 // ---------- pieces ----------
-function open(x) { sheet('dt', { id: x.id, t: x.t, m: x.s, pic: x.pic }); send('item:' + x.id); }
-function resume(x) { toast('Opening ' + x.t); send('cw:' + x.id); }
-function poster(x, go) {
-  const b = el('button', 'p', null, () => go(x)), t = el('b', 'ell', x.t);
-  b.append(picture(x), t); if (x.s) b.append(el('span', 'dim', x.s));
+function go(x, cmd, what, then) { // opening something on the TV ends what plays there: ask first, except from channel to channel
+  if (S.play && !(S.play.live && cmd == 'ch')) sheet('ask', Object.assign({}, x, { what, then })); else then();
+}
+function open(x) { go(x, 'item', 'Open on the TV', () => { sheet('dt', { id: x.id, t: x.t, m: x.s, d: x.d, pic: x.pic }); send('item:' + x.id); }); }
+function resume(x) { go(x, 'cw', 'Resume on the TV', () => { if (SH.mode) close(); toast('Opening ' + x.t); send('cw:' + x.id); }); }
+function poster(x, go) { // "Avengers: Doomsday (Hindi)": the language goes to the front of the grey line, or a long name would cut it off
+  let m = /^(.*\S)\s*\(([^()]*)\)$/.exec(x.t); if (m && !LANG.test(m[2])) m = null;
+  const b = el('button', 'p', null, () => go(x)), s = [x.sr ? 'Series' : '', m ? m[2] : '', x.s].filter(Boolean).join(' · ');
+  b.append(picture(x), el('b', 'ell', m ? m[1] : x.t)); if (s) b.append(el('span', 'dim ell', s)); b.setAttribute('aria-label', x.t);
   return b;
 }
 function row(box, title, list, go) {
@@ -287,7 +309,7 @@ function row(box, title, list, go) {
   const s = el('div', 'strip'); list.forEach(x => s.append(poster(x, go))); box.append(el('h2', '', title), s);
 }
 function chan(c) {
-  const on = S.play && S.play.ch == c[0], b = el('button', 'li' + (on ? ' on' : ''), null, () => { toast('Opening ' + c[2]); send('ch:' + c[0]); });
+  const on = S.play && S.play.ch == c[0], b = el('button', 'li' + (on ? ' on' : ''), null, () => go({ t: c[2] }, 'ch', 'Watch this channel', () => { if (SH.mode) close(); toast('Opening ' + c[2]); send('ch:' + c[0]); }));
   b.append(el('span', 'n', c[1]), el('span', 'g ell', c[2])); if (on) b.append(el('span', 'tag', 'On now'));
   return b;
 }
@@ -297,7 +319,7 @@ function group(box, list, make) { const g = el('div', 'glass group'); list.forEa
 function draw() {
   const n = S.play, d = S.dt, r = S.rows || {}, cw = r.cw || [], gone = lost > 1, off = gone || S.standby;
   $('st').textContent = gone ? 'No connection' : !S.at ? 'Connecting…' : S.standby ? 'Asleep' : S.sleep ? 'TV turns off at ' + clock(S.sleep) : n ? (n.paused ? 'Paused' : 'Playing') + ' on the TV' : 'TV is on';
-  $('all').hidden = $('dock').hidden = $('pw').hidden = off;
+  $('all').hidden = $('dock').hidden = $('pw').hidden = $('find').hidden = off;
   $('off').hidden = !off;
   part('off', off && [gone], box => {
     const o = el(gone ? 'div' : 'button', 'glass orb' + (gone ? '' : ' tap')); o.append(ico(gone ? 'wifi' : 'power')); if (!gone) { o.setAttribute('aria-label', 'Turn on the TV'); o.onclick = () => { toast('Turning on the TV'); send('power'); }; }
@@ -325,23 +347,21 @@ function draw() {
     const o = el('button', 'o', null, () => n ? sheet('play') : sheet('dt', d)), th = el('span', 'th'), w = el('span', 'w'), x = n || d;
     x.pic ? th.append(img(x.pic)) : th.append(ico('live'));
     w.append(el('b', 'ell', x.t.trim()), el('span', 'dim ell', n ? n.s || (n.paused ? 'Paused' : 'Playing') : 'Open on the TV')); o.append(th, w); box.append(o);
-    if (n && n.live) box.append(btn('round tap', 'down', '', 'Previous channel', 'key:down'), btn('round tap', 'up', '', 'Next channel', 'key:up'));
+    if (n && n.live) box.append(btn('round tap ch', '', 'CH−', 'Previous channel', 'key:down'), btn('round tap ch', '', 'CH+', 'Next channel', 'key:up'));
     else if (n) box.append(btn('round tap', n.paused ? 'play' : 'pause', '', n.paused ? 'Play' : 'Pause', 'key:play'));
   });
 
-  part('sr', S.sr ? S.sr : { idle: 1, l: r.picks && r.picks.length ? r.picks : r.trend }, box => {
-    const s = S.sr, g = el('div', 'grid');
-    if (!s) { const l = (r.picks && r.picks.length ? r.picks : r.trend) || []; l.forEach(x => g.append(poster(x, open))); if (l.length) box.append(el('h2', '', r.picks && r.picks.length ? 'Made for You' : 'Trending Now'), g); }
-    else {
-      if (s.busy) box.append(el('h2', '', 'Searching for “' + s.q + '”…'));
-      else if (!s.items.length && !s.ch.length) box.append(el('h2', '', 'Nothing found for “' + s.q + '”'), el('p', 'dim', 'Try a shorter name or another spelling.'));
-      if (s.items.length) { box.append(el('h2', '', 'Movies and shows (' + s.items.length + ')'), g); s.items.forEach(x => g.append(poster(x, open))); }
-      if (s.ch.length) { box.append(el('h2', '', 'Channels (' + s.ch.length + ')')); group(box, s.ch, chan); }
-    }
+  part('sr', [$('q').value.trim(), CH.length, n && n.ch, r.picks || r.trend], box => { // channels at once, titles from the provider below
+    const q = $('q').value.trim().toLowerCase(), c = q ? CH.filter(c => /^\d+$/.test(q) ? String(c[1]).startsWith(q) : c[2].toLowerCase().includes(q)).slice(0, 4) : [], l = r.picks && r.picks.length ? r.picks : r.trend || [], g = el('div', 'grid');
+    if (c.length) { box.append(el('h2', '', 'Channels')); group(box, c, chan); }
+    if (!q && l.length) { l.forEach(x => g.append(poster(x, open))); box.append(el('h2', '', r.picks && r.picks.length ? 'Made for You' : 'Trending Now'), g); }
+    if (q && q.length < 3) box.append(el('p', 'dim', 'Type 3 letters to search movies and series.'));
     if (box.firstChild) box.firstChild.style.marginTop = 0;
   });
+  if (cur == 'movies' || cur == 'series') tiles(cur, S.cats);
+  answers();
   if (S.chn && S.chn != CH.length && !CH.busy) loadCh();
-  if (cur == 'live') part('cl', [CH.length, $('cq').value, S.fav, n && n.ch], chans);
+  if (cur == 'live') part('cl', [CH.length, $('cq').value, S.fav, n && n.ch, G, S.cats && S.cats.l], chans);
 
   if (S.pin && SH.mode != 'num') sheet('num'); else if (!S.pin && SH.pin) { SH.pin = false; close(); }
   drawSheet();
@@ -349,19 +369,81 @@ function draw() {
 const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 async function loadCh() { CH.busy = true; try { CH = await (await fetch('/ch')).json(); } catch (e) {} CH.busy = false; draw(); }
 let more = null; // adds the next channels when the end of the list comes into view
+let G = null; // the open channel genre: [id, name], id 'all' or 'fav'
 function chans(box) {
-  const q = $('cq').value.trim().toLowerCase(), num = /^\d+$/.test(q), fav = q ? [] : (S.fav || []).map(id => CH.find(c => c[0] == id)).filter(Boolean);
-  const l = q ? CH.filter(c => num ? String(c[1]).startsWith(q) : c[2].toLowerCase().includes(q)) : CH;
+  const q = $('cq').value.trim().toLowerCase(), num = /^\d+$/.test(q), fav = (S.fav || []).map(id => CH.find(c => c[0] == id)).filter(Boolean), cats = (S.cats && S.cats.l) || [];
   const t = s => { const h = el('h2', '', s); if (!box.firstChild) h.style.marginTop = 0; box.append(h); };
-  if (fav.length) { t('Favourites (' + fav.length + ')'); group(box, fav, chan); }
   more = null;
   if (!CH.length) return t('Loading channels…');
+  if (!q && !G && cats.length) {
+    const g = el('div', 'tiles'), add = (id, name, n) => { if (n) g.append(tile(name, n.toLocaleString() + (n == 1 ? ' channel' : ' channels'), () => openGenre([id, name]))); };
+    add('all', 'All channels', CH.length); add('fav', 'Favourites', fav.length); cats.forEach(c => add(c[0], c[1], CH.filter(x => x[3] == c[0]).length)); return box.append(g);
+  }
+  const l = q ? CH.filter(c => num ? String(c[1]).startsWith(q) : c[2].toLowerCase().includes(q)) : !G || G[0] == 'all' ? CH : G[0] == 'fav' ? fav : CH.filter(c => c[3] == G[0]);
   if (!l.length) return t('No channel matches “' + q + '”');
-  t((q ? 'Found' : 'All channels') + ' (' + l.length.toLocaleString() + ')');
+  if (q || !G) t((q ? 'Found' : 'All channels') + ' (' + l.length.toLocaleString() + ')');
   let i = 60; const g = group(box, l.slice(0, i), chan);
   more = () => { l.slice(i, i += 60).forEach(c => g.append(chan(c))); if (i >= l.length) more = null; };
 }
-new IntersectionObserver(e => { if (e[0].isIntersecting && more) more(); }, { rootMargin: '900px' }).observe($('cend'));
+function openGenre(g) { G = g; history.pushState({ cat: 1 }, ''); title(); scrollTo(0, 0); draw(); }
+
+// ---------- movies and series: the provider's own categories, then their titles ----------
+const LANG = /hindi|telugu|tamil|malayalam|kannada|marathi|gujarati|punjabi|bangla|urdu|english|korean|turkish|south indian/i, STREAM = /netflix|prime|hotstar|disney|hulu|zee5|sony/i;
+function catName(n) { // "4K Movies (Hindi)" -> Hindi, 4K: the word that tells them apart comes first
+  let m = /^(.*?)\s*\(\s*(.*?)\s*\)$/.exec(n), a = m ? m[1] : n, b = m ? m[2] : '', y = /^(20\d\d)\s+(.+)$/.exec(a);
+  if (y) { a = y[2]; b = [y[1], b].filter(Boolean).join(' · '); }
+  if (b && !LANG.test(a) && LANG.test(b) && !/dub/i.test(b)) [a, b] = [b, a];
+  const kind = s => s.replace(/\s*\b(movies?|series)$/i, '').trim() || s;
+  a = LANG.test(a) || /anime/i.test(a) ? kind(a) : a; b = /^4k/i.test(b) ? '4K' : b.replace(/^tv-/i, 'TV ');
+  return [a.charAt(0).toUpperCase() + a.slice(1), b];
+}
+function tile(a, b, act) { const t = el('button', 'glass tile tap', null, act); t.append(el('b', '', a)); if (b) t.append(el('span', 'dim ell', b)); return t; }
+function tiles(t, cats) {
+  const s = cats && (t == 'movies' ? cats.m : cats.s.concat(cats.m.filter(c => STREAM.test(c[1])))); // streaming categories hold both kinds: each page shows its own
+  part('c-' + t, [s, !!LS[t]], box => {
+    if (LS[t]) return;
+    if (!s || !s.length) return box.append(el('h2', '', 'Loading categories…'));
+    const all = s.map(c => [c[0], ...catName(c[1]), c[1]]), first = {}; all.forEach((c, i) => { if (!(c[1] in first)) first[c[1]] = i; });
+    all.sort((x, y) => first[x[1]] - first[y[1]] || !!x[2] - !!y[2]);
+    [['Streaming', c => STREAM.test(c[3])], ['Languages', c => !STREAM.test(c[3]) && LANG.test(c[1])], ['More', c => !STREAM.test(c[3]) && !LANG.test(c[1])]].forEach(([name, is]) => {
+      const l = all.filter(is), g = el('div', 'tiles'); if (!l.length) return;
+      l.forEach(c => g.append(tile(c[1], c[2], () => { list(t, { cat: c[0], name: c[1] + (c[2] ? ' · ' + c[2] : ''), only: STREAM.test(c[3]) ? t : '' }); history.pushState({ cat: 1 }, ''); title(); scrollTo(0, 0); draw(); })));
+      box.append(el('h2', '', name), g);
+    });
+    box.firstChild.style.marginTop = 0;
+  });
+}
+const LS = { movies: null, series: null, find: null }; // the open list of each page
+function list(t, o) { // o: cat, name, only ('movies' or 'series'), sort, q
+  const L = LS[t] = Object.assign({ sort: 0, q: '', only: '', page: 0, more: true, busy: false, tries: 0, dry: 0, box: el('div'), grid: el('div', 'grid'), foot: el('p', 'dim foot') }, o), s = el('div', 'glass seg');
+  const pick = (names, on, act) => names.forEach((n, i) => { const b = el('button', 'tap', n, () => act(i)); b.setAttribute('aria-pressed', i == on); s.append(b); });
+  if (t == 'find') pick(['All', 'Movies', 'Series'], ['', 'movies', 'series'].indexOf(L.only), i => list(t, { cat: '*', q: L.q, only: ['', 'movies', 'series'][i] }));
+  else pick(['Newest', 'A–Z', 'Most watched'], L.sort, i => list(t, { cat: L.cat, name: L.name, only: L.only, sort: i }));
+  L.box.append(s, L.grid, L.foot); $(t == 'find' ? 'sl' : 'l-' + t).replaceChildren(L.box);
+  ask(L);
+}
+function ask(L) { L.busy = true; L.t = Date.now(); L.key = [L.cat, L.sort, L.page + 1, L.q].join(':'); L.foot.textContent = L.page ? 'Loading more…' : 'Loading…'; send('lib:' + L.key, true); }
+function answers() {
+  for (const t in LS) {
+    const L = LS[t], a = L && L.busy && S.libs && S.libs[L.key]; if (!L || !L.busy) continue;
+    if (!a || a.err) {
+      if (Date.now() - L.t < (a ? 1500 : 6000)) continue;
+      if (L.tries++ < 2) { ask(L); continue; }
+      L.busy = L.more = false; L.tries = 0; L.foot.textContent = ''; L.foot.append(btn('pill soft rim tap', '', 'The list didn’t arrive. Try again', null, () => { L.more = true; ask(L); })); continue;
+    }
+    const l = a.items.filter(x => !L.only || !!x.sr == (L.only == 'series'));
+    L.busy = false; L.tries = 0; L.page++; L.dry = l.length ? 0 : L.dry + 1; L.more = a.more && L.dry < 12;
+    l.forEach(x => L.grid.append(poster(L.only ? Object.assign({}, x, { sr: false }) : x, () => open(x))));
+    L.foot.textContent = L.more ? '' : L.grid.firstChild ? 'That’s all' : t == 'find' ? 'Nothing found. Try a shorter name.' : 'Nothing here right now.';
+  }
+  fill();
+}
+function fill() { // the end of the page is near: get what comes next
+  if ($('all').hidden || $('all').getBoundingClientRect().bottom > innerHeight * 2) return;
+  if (cur == 'live' && more) return more();
+  const L = LS[cur]; if (L && L.more && !L.busy) ask(L);
+}
+addEventListener('scroll', fill, { passive: true });
 
 // ---------- the sheet: what plays, a title, power, numbers ----------
 const SH = { mode: '', x: null, t: 0, back: false, pin: false }, sh = $('sheet');
@@ -377,7 +459,7 @@ function hide() {
   if (SH.mode == 'dt' && SH.back && S.dt && !S.play) send('key:back'); // leave the title on the TV too
   SH.mode = ''; drag = false; sh.close();
 }
-addEventListener('popstate', hide);
+addEventListener('popstate', () => { if (sh.open) hide(); else if (cur != 'find') leave(); });
 sh.addEventListener('cancel', e => { e.preventDefault(); close(); });
 sh.addEventListener('click', e => { if (e.target == sh) close(); });
 $('x').onclick = close;
@@ -392,7 +474,7 @@ function drawSheet() {
   const n = S.play, m = SH.mode;
   if (!m) return;
   if (m == 'dt') {
-    if (n && !S.dt && Date.now() - SH.t > 1500) return sheet('play'); // it started
+    if (n && !S.dt && Date.now() - SH.t > 2500) return sheet('play'); // it started
     const d = S.dt && (!SH.x || S.dt.id == SH.x.id) ? S.dt : null, x = d || SH.x;
     if (d) SH.x = Object.assign({}, d); 
     const late = !d && Date.now() - SH.t > 8000;
@@ -418,19 +500,27 @@ function drawSheet() {
       if (n.len) { const r = el('input'), t = el('div', 'tm'); r.type = 'range'; r.id = 'n-r'; r.step = 1; r.setAttribute('aria-label', 'Position in the video'); r.style.marginTop = '12px'; t.append(el('span'), el('span')); t.id = 'n-t'; box.append(r, t);
         r.oninput = () => { drag = true; pos(+r.value, n.len); }; r.onchange = () => { send('seek:' + r.value); setTimeout(() => { drag = false; }, 900); }; }
       const o = el('div', 'trio');
-      if (n.live) o.append(btn('soft rim round tap', 'down', '', 'Previous channel', 'key:down'), btn('white round tap main', 'stop', '', 'Stop', 'key:stop'), btn('soft rim round tap', 'up', '', 'Next channel', 'key:up'));
+      if (n.live) o.append(btn('soft rim round tap', '', 'CH−', 'Previous channel', 'key:down'), btn('white round tap main', 'mute', '', 'Mute', 'key:mute'), btn('soft rim round tap', '', 'CH+', 'Next channel', 'key:up'));
       else o.append(btn('soft rim round tap', '', '−10 s', 'Back 10 seconds', 'key:left'), btn('white round tap main', n.paused ? 'play' : 'pause', '', n.paused ? 'Play' : 'Pause', 'key:play'), btn('soft rim round tap', '', '+30 s', 'Ahead 30 seconds', 'key:right'));
       box.append(o);
       if (n.next || n.skip) { const b = btn('pill white tap', 'play', n.next ? 'Play next now' : n.skip, null, 'key:ok'); b.style.cssText = 'width:100%;margin-bottom:14px'; box.append(b); }
       const f = el('div', 'four'), vd = el('button', 'soft rim tap'), vu = el('button', 'soft rim tap'); vd.append(ico('minus'), el('span', '', 'Volume')); vu.append(ico('plus'), el('span', '', 'Volume')); vd.setAttribute('aria-label', 'Volume down'); vu.setAttribute('aria-label', 'Volume up'); hold(vd, 'key:voldown'); hold(vu, 'key:volup');
-      f.append(vd, vu, btn('soft rim tap', 'cc', 'Subtitles', 'Audio and subtitles', () => { send('key:info'); close(); tab('remote'); toast('Choose with the arrows'); }), n.live ? btn('soft rim tap', 'mute', 'Mute', null, 'key:mute') : btn('soft rim tap', 'stop', 'Stop', null, 'key:stop')); box.append(f);
+      f.append(vd, vu, btn('soft rim tap', 'cc', 'Subtitles', 'Audio and subtitles', () => { send('key:info'); close(); tab('remote'); toast('Choose with the arrows'); }), btn('soft rim tap', 'stop', 'Stop', null, 'key:stop')); box.append(f);
     });
     if (n.len) pos(n.pos, n.len);
   }
+  if (m == 'ask') part('body', [SH.x.t, n && n.t], box => {
+    if (!n) return SH.x.then(); // it ended meanwhile
+    const x = SH.x, a = el('div', 'acts'); a.style.gridTemplateColumns = '1fr';
+    if (x.pic) { const top = el('div', 'top'), w = el('div'); w.append(el('h2', '', x.t)); if (x.s) w.append(el('p', 'dim', x.s)); top.append(picture({ pic: x.pic }), w); box.append(top); } else head(box, x.t);
+    if (x.d) { const p = el('p', 'dim', x.d); p.style.marginBottom = '18px'; box.append(p); }
+    const p = el('p', '', '“' + n.t.replace(/^\d+\s+/, '') + '” is playing. This stops it' + (n.live ? '.' : ', and your place is saved.')); p.style.marginBottom = '16px';
+    a.append(btn('pill white tap', '', x.what, null, x.then), btn('pill soft rim tap', '', 'Keep watching', null, close)); box.append(p, a);
+  });
   if (m == 'power') part('body', [S.sleep], box => {
     head(box, 'Power');
     const g = el('div', 'soft group'), z = el('button', 'li', null, () => send('sleep')); z.append(ico('moon'), el('span', 'g', 'Sleep timer'), el('span', 'dim', S.sleep ? 'Off at ' + clock(S.sleep) : 'Not set')); g.append(z); box.append(g);
-    const p = el('p', 'dim', 'Tap again for a longer time. After the longest one it switches off.'); p.style.cssText = 'font-size:13px;margin:10px 18px 20px'; box.append(p);
+    const p = el('p', 'dim', 'Tap for 30, 60 or 90 minutes, then off.'); p.style.cssText = 'font-size:13px;margin:10px 18px 20px'; box.append(p);
     const b = btn('pill white tap', 'power', 'Turn off the TV', null, () => { send('power'); close(); }); b.style.width = '100%'; box.append(b);
   });
   if (m == 'num') part('body', [SH.pin], box => {
@@ -454,37 +544,47 @@ function hold(b, c) { // arrows and volume repeat while held
 });
 $('pad').append(btn('ok', '', 'OK', null, 'key:ok'));
 {
-  const v = el('div', 'glass vol'), u = btn('', 'plus', '', 'Volume up'), d = btn('', 'minus', '', 'Volume down'); hold(u, 'key:volup'); hold(d, 'key:voldown'); v.append(u, el('span', '', 'VOL'), d);
-  $('keys').append(btn('glass k tap', 'back', '', 'Back', 'key:back'), btn('glass k tap', 'home', '', 'K TV home', 'key:menu'), v, btn('glass k tap', 'pp', '', 'Play or pause', 'key:play'), btn('glass k tap', 'mute', '', 'Mute', 'key:mute'));
+  const v = el('div', 'glass vol'), u = btn('', 'plus', '', 'Volume up'), d = btn('', 'minus', '', 'Volume down'); hold(u, 'key:volup'); hold(d, 'key:voldown'); v.append(u, el('span', '', 'Volume'), d);
+  $('keys').append(btn('glass k tap', 'back', 'Back', null, 'key:back'), btn('glass k tap', 'home', 'TV Home', null, 'key:menu'), v, btn('glass k tap', 'pp', 'Play', 'Play or pause', 'key:play'), btn('glass k tap', 'mute', 'Mute', null, 'key:mute'));
 }
 $('more').append(btn('tap', 'guide', 'Guide', null, 'key:epg'), btn('tap', 'live', 'Live TV', null, 'key:tv'), btn('tap', 'cc', 'Subtitles', 'Audio and subtitles', 'key:info'), btn('tap', 'red', 'Red', 'Red button', 'key:red'), btn('tap', 'num', 'Numbers', null, () => sheet('num')));
 
 document.querySelectorAll('#pad button,#keys button,#more button').forEach(tick);
 document.addEventListener('touchstart', () => {}, { passive: true }); // without a listener Safari doesn't show buttons as pressed
 $('pw').onclick = () => sheet('power');
-$('f').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (q) { $('q').blur(); send('q:' + q); } };
+let qt; function search() { const q = $('q').value.trim(); clearTimeout(qt); draw(); if (q.length < 3) { LS.find = null; $('sl').textContent = ''; } else if (!LS.find || LS.find.q != q) list('find', { cat: '*', q, only: LS.find ? LS.find.only : '' }); }
+$('q').oninput = () => { clearTimeout(qt); draw(); qt = setTimeout(search, 450); };
+$('f').onsubmit = e => { e.preventDefault(); $('q').blur(); search(); };
+$('bk').onclick = () => { if (history.state && history.state.cat) history.back(); else leave(); };
+function leave() { if (cur == 'live') G = null; else if (LS[cur]) { LS[cur] = null; $('l-' + cur).textContent = ''; } title(); scrollTo(0, 0); draw(); }
+function title() {
+  const L = cur != 'find' && LS[cur], name = cur == 'live' && G ? G[1] : L ? L.name : '';
+  $('ti').textContent = name || TABS[cur]; $('ti').style.fontSize = name ? '26px' : ''; $('ti').style.color = cur == 'home' ? '#ff4b54' : ''; $('bk').hidden = !name;
+}
+['movies', 'series'].forEach(t => { const c = el('div'), l = el('div'); c.id = 'c-' + t; l.id = 'l-' + t; $('t-' + t).append(c, l); });
 $('cq').oninput = draw;
 function tab(t) {
   if (!TABS[t]) t = 'home';
   Object.keys(TABS).forEach((x, i) => { $('t-' + x).hidden = x != t; const b = document.querySelector('[data-t=' + x + ']'); if (x == t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const L = $('lens'), i = Object.keys(TABS).indexOf(t);
-  L.style.opacity = i > 2 ? 0 : 1; if (i < 3 && t != cur) { L.style.setProperty('--i', i); if (L.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) L.animate([{ scale: '1 1' }, { scale: '1.16 .9', offset: .3 }, { scale: '1 1' }], { duration: 480, easing: 'ease-out' }); }
-  cur = t; $('ti').textContent = TABS[t]; $('ti').style.color = t == 'home' ? '#ff3440' : '';
+  L.style.opacity = t == 'find' ? 0 : 1; if (t != 'find' && t != cur) { L.style.setProperty('--i', i); if (L.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) L.animate([{ scale: '1 1' }, { scale: '1.16 .9', offset: .3 }, { scale: '1 1' }], { duration: 480, easing: 'ease-out' }); }
+  cur = t; title();
   try { localStorage.tab = t; } catch (e) {}
   scrollTo(0, 0); draw();
 }
-[['home', 'Home'], ['remote', 'Remote'], ['live', 'Channels']].forEach(k => { const b = btn('', k[0], k[1], null, () => tab(k[0])); b.dataset.t = k[0]; document.querySelector('nav').append(tick(b)); });
+[['home', 'Home'], ['movies', 'Movies'], ['series', 'Series'], ['live', 'Channels'], ['remote', 'Remote']].forEach(k => { const b = btn('', k[0], k[1], null, () => tab(k[0])); b.dataset.t = k[0]; document.querySelector('nav').append(tick(b)); });
 $('find').onclick = () => { tab('find'); $('q').focus(); };
 
 // ---------- the look ----------
-let amb = ''; // a tiny copy of the picture, blown up step by step: soft colours without a filter, so it costs nothing while scrolling
+let amb = ''; // a tiny copy of the picture, blown up step by step and blurred: soft colours that cost little while scrolling
 function ambient(src) {
   if (!src || src == amb) return;
   amb = src; const i = new Image();
   i.onload = () => {
     if (amb != src) return;
-    let a = el('canvas'); a.width = 6; a.height = 9; a.getContext('2d').drawImage(i, 0, 0, 6, 9);
-    for (let k = 0; k < 5; k++) { const b = el('canvas'), g = b.getContext('2d'); b.width = a.width * 2; b.height = a.height * 2; g.imageSmoothingQuality = 'high'; g.drawImage(a, 0, 0, b.width, b.height); if (k == 4) { g.globalCompositeOperation = 'saturation'; g.globalAlpha = .35; g.fillStyle = '#f00'; g.fillRect(0, 0, b.width, b.height); } a = b; }
+    let a = el('canvas'); a.width = 8; a.height = 12; a.getContext('2d').drawImage(i, 0, 0, 8, 12);
+    // at the end: more colour, and never so bright that text on it is hard to read
+    for (let k = 0; k < 3; k++) { const b = el('canvas'), g = b.getContext('2d'); b.width = a.width * 2; b.height = a.height * 2; g.imageSmoothingQuality = 'high'; g.drawImage(a, 0, 0, b.width, b.height); if (k == 2) [['saturation', .35, '#f00'], ['luminosity', .75, '#484848']].forEach(f => { [g.globalCompositeOperation, g.globalAlpha, g.fillStyle] = f; g.fillRect(0, 0, b.width, b.height); }); a = b; }
     const old = $('amb').querySelectorAll('canvas'); $('amb').append(a); a.offsetWidth; a.style.opacity = 1; setTimeout(() => old.forEach(o => o.remove()), 1300);
   };
   i.src = src;

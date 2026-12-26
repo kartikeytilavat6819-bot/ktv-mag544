@@ -2617,7 +2617,7 @@
   // ---------- phone remote: phone.html <-> ktv-stream phone (port 80) <-> this page ----------
   // Commands come as "<id> <url-encoded command>" lines; answers go out in glasshome-phone.json, a link to memory (/ram/ktv), so
   // nothing here touches the flash.
-  var PH = { last: '', until: 0, at: 0, sent: '', ch: null, items: {} };
+  var PH = { last: '', until: 0, at: 0, sent: '', ch: null, items: {}, far: {}, libs: {} };
   var PHKEY = { up: K.UP, down: K.DOWN, left: K.LEFT, right: K.RIGHT, ok: K.OK, back: K.BACK, menu: K.MENU, play: K.PLAY, stop: K.STOP, info: K.INFO,
     red: K.RED, tv: K.TV, epg: K.EPG, volup: K.VOL_UP, voldown: K.VOL_DOWN, mute: K.MUTE };
   // The commands after the one handled last. Not in the file any more = it was trimmed away, so everything left is new.
@@ -2636,6 +2636,7 @@
     if (name == 'hi') return;
     if (name == 'power') return setPower(!standby);
     if (standby) return;
+    if (name == 'lib') return phoneLib(arg);
     if (name == 'key') { r = /^\d$/.test(arg) ? 48 + +arg : PHKEY[arg]; if (r) onKey(r); return; }
     if (name == 'sleep') return sleepCycle();
     if (PIN.on) return; // the rest would act behind the PIN box
@@ -2643,10 +2644,10 @@
     if (name == 'q') phoneSearch(arg);
     else if (name == 'ch' && D.byId.hasOwnProperty(arg)) { saveProgress(); playChannel(D.byId[arg], D.ch); }
     else if (name == 'cw' && (r = findResume('v' + arg))) { saveProgress(); if (r.next) playNextOf(r); else resume(r); }
-    else if (name == 'item' && PH.items.hasOwnProperty(arg)) {
+    else if (name == 'item' && (PH.items.hasOwnProperty(arg) || PH.far.hasOwnProperty(arg))) {
       if (P.on) stopPlayer();
       from = view == 'detail' ? DT.from : view; navFocus = false;
-      openDetail(PH.items[arg]); DT.from = from; // from one title to another: Back still leaves the page
+      openDetail(PH.items[arg] || PH.far[arg]); DT.from = from; // from one title to another: Back still leaves the page
     }
     else if (name == 'seek' && P.on && !P.live && P.started) seek(+arg - posNow() || 0);
     else if (view != 'detail') return;
@@ -2657,17 +2658,40 @@
     else if (name == 'ep') for (i = 0; i < DT.eps.length; i++) { if (DT.eps[i].id == arg) { DT.area = 'eps'; DT.ei = i; return detailKey(K.OK); } }
     else if (name == 'season') { DT.area = 'season'; detailKey(+arg < 0 ? K.LEFT : K.RIGHT); }
   }
+  // Looking around on the phone leaves the TV alone: "lib:<category, or * to search>:<sort>:<page>:<words>" gets one page from the
+  // provider, and it goes out in state.libs. The last three stay there, so two phones can browse at the same time.
+  function phoneLib(arg) {
+    var a = /^([^:]*):(\d):(\d{1,4}):([\s\S]*)$/.exec(arg), q = a ? trim(a[4]).slice(0, 30) : '', p;
+    if (!a || !ready || !LB_SORT[a[2]] || !(a[1] == '*' ? q : (D.cats || []).some(function (c) { return c.id == a[1]; }))) return;
+    p = { type: 'vod', action: 'get_ordered_list', category: a[1], sortby: LB_SORT[a[2]].id, movie_id: 0, season_id: 0, episode_id: 0, p: +a[3] };
+    if (q) p.search = encodeURIComponent(q);
+    api.load(p, function (r) {
+      var d = (r && r.data) || [], old = Object.keys(PH.libs);
+      if (Object.keys(PH.far).length > 3000) PH.far = {}; // days of browsing must not fill the memory
+      if (old.length > 2) delete PH.libs[old[0]];
+      delete PH.libs[arg]; // asked again: newest place
+      PH.libs[arg] = { err: !r, n: r ? +r.total_items || 0 : 0, more: d.length > 0 && a[3] * (+r.max_page_items || 14) < +r.total_items,
+        items: d.filter(function (x) { return +x.censored != 1; }).map(function (x) {
+          var o = phoneItem(PH.far[x.id] = slimItem(x));
+          o.sr = x.is_series == '1' || x.is_series === 1; o.d = trim(x.description).slice(0, 220);
+          return o;
+        }) };
+      phoneOut();
+    });
+  }
   function phoneItem(x) { // a title as the phone shows it; remembered so a tap can open it. Locked titles stay off the phone.
     PH.items[x.id] = x;
     var r = findResume('v' + x.id);
     return { id: x.id, t: dispTitle(x.name), pic: pic(x.screenshot_uri), s: [+x.year > 0 ? x.year : '', quality(x.name)].filter(Boolean).join(' · '), pct: r && r.len ? pct(r) : 0 };
   }
+  function phoneCats(l) { return l.map(function (c) { return [c.id, nice(c.title)]; }); }
   function phoneItems(l) { return l.filter(function (x) { return +x.censored != 1; }).slice(0, 40).map(phoneItem); }
   function phoneState() {
     var s = { at: 1, standby: standby, sleep: SLEEP.at, pin: PIN.on, chn: D.ch.length }, n, len;
     if (standby) return s;
     PH.items = {};
-    s.fav = store.fav;
+    s.fav = store.fav; s.libs = PH.libs;
+    s.cats = { m: phoneCats(movieCats()), s: phoneCats(seriesCats()), l: phoneCats((D.genres || []).filter(function (g) { return !g.censored && g.id != '*'; })) };
     s.rows = { list: phoneItems(store.list), trend: phoneItems(TREND.items), te: phoneItems(TREND.te || []), hi: phoneItems(TREND.hi || []), picks: phoneItems(localItems('foryou')), cw: store.resume.slice(0, 15).map(function (r) {
       return { id: r.id, t: dispTitle(r.title), pic: r.pic, pct: r.next ? 0 : pct(r), left: r.next || !r.len ? 0 : Math.round((r.len - r.pos) / 60), s: r.kind != 'series' ? '' : r.next ? 'S' + r.next.season.num + ' E' + r.next.ep.num : 'S' + r.season.num + ' E' + r.ep.num };
     }) };
@@ -2688,14 +2712,18 @@
     return s;
   }
   function phoneRound(text) {
-    var l = phoneNew(text, PH.last), t = Date.now(), j;
+    var l = phoneNew(text, PH.last), t = Date.now();
     l.forEach(function (x) { PH.last = x.id; PH.until = t + 40e3; try { phoneCmd(x.c); } catch (e) { logEv('phone "' + x.c.slice(0, 40) + '" ' + e); } });
-    if (t < PH.until && (l.length || t - PH.at > 900)) {
-      PH.at = t;
-      if (PH.ch != D.ch) { PH.ch = D.ch; writeJSON('glasshome-phone-ch.json', D.ch.filter(function (c) { return c.censored != 1; }).map(function (c) { return [c.id, c.number, c.name]; })); }
-      j = JSON.stringify(phoneState());
-      if (j != PH.sent) { PH.sent = j; stb.SaveUserData('glasshome-phone.json', j); }
-    }
+    if (t < PH.until && (l.length || t - PH.at > 900)) phoneOut();
+  }
+  function phoneOut() {
+    var j;
+    PH.at = Date.now();
+    if (!D.cats && ready && !PH.cat) { PH.cat = true; loadCats(function () { PH.cat = false; }); }
+    if (!D.genres && ready && !PH.gen) { PH.gen = true; loadGenres(function () { PH.gen = false; }); }
+    if (PH.ch != D.ch) { PH.ch = D.ch; writeJSON('glasshome-phone-ch.json', D.ch.filter(function (c) { return c.censored != 1; }).map(function (c) { return [c.id, c.number, c.name, c.g]; })); }
+    j = JSON.stringify(phoneState());
+    if (j != PH.sent) { PH.sent = j; stb.SaveUserData('glasshome-phone.json', j); }
   }
   // The answer comes the moment a phone presses something, or empty after 6 s; then the next question goes out.
   function phoneWait() {

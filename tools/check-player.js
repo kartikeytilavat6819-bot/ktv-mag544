@@ -228,6 +228,12 @@ b = box({ posters: true, noPics: true });
 check('... without the helper the server is asked directly', art(b).includes('http://portal.example/q1.jpg') && !art(b).includes('8098'), art(b));
 b = box(); b.files['glasshome-typed'] = '5 ch%3Ac2\n'; b.run(120);
 check('phone: a press is carried out at once', /channel|ch2/i.test(b.els['osd-title'].textContent + b.pl.plays.join()) || b.playing, [b.playing, b.pl.plays]);
+b = box({ posters: true }); b.key(OK); b.run(1000); b.start(8800); b.watch(4000);
+b.files['glasshome-typed'] = '7 lib%3A15%3A0%3A1%3A\n8 lib%3A15%26x%3D1%3A0%3A1%3A\n9 lib%3A*%3A0%3A1%3AFilm\n'; b.run(3000); n = JSON.parse(b.files['glasshome-phone.json'] || '{}');
+check('phone: browsing and searching leave the film alone', b.playing && b.pl.stops == 0 && Object.keys(n.libs || {}).join() == '15:0:1:,*:0:1:Film' && n.libs['15:0:1:'].items.length == 2 && n.libs['*:0:1:Film'].items[0].t == 'Film', n.libs);
+check('phone: movie and series categories, kept apart', JSON.stringify(n.cats) == '{"m":[["15","Telugu Movies"]],"s":[["6","Hindi Series"]],"l":[["1","All"]]}', n.cats);
+b.files['glasshome-typed'] += '10 item%3Aq2\n'; b.run(1500); n = JSON.parse(b.files['glasshome-phone.json']);
+check('phone: a title from such a list opens', n.dt && n.dt.id == 'q2' && !n.play, [n.dt, n.play]);
 
 // The screens drawn by ktv-ui
 let g = { boot: '1' }; b = box({ gx: g }); const cards = b => b.els.rows.kids.reduce((n, s) => n + s.kids.reduce((n, r) => n + (r.kids[1] ? r.kids[1].kids.length : 0), 0), 0);

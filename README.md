@@ -13,6 +13,11 @@ The focus is a piece of clear glass. While it moves it stretches, and it bends a
 
 ![The focus on its way along the menu](docs/pictures/glass-moving.png)
 
+The phone is a remote too. It is a page the box itself serves on your Wi-Fi, so there is nothing to install: open `http://<box>` in the phone's browser
+and add it to the home screen. You can look through films and channels on the phone while the TV keeps playing.
+
+![The phone remote: home, films and remote](docs/pictures/phone.jpg)
+
 **The full story, from the first black screenshot to the unused display layer: [docs/HOW-IT-WAS-BUILT.md](docs/HOW-IT-WAS-BUILT.md)**
 
 ## Have another box? Let an AI look at it
@@ -107,7 +112,8 @@ Optional: free keys for TMDB (backgrounds, trending) and Wyzie (subtitles) go in
 - `ktv-cec.sh` expects the box on HDMI 2 of the TV; the line to change is marked in the file.
 - `ktv-lane` uses display plane 38 and the timing of this one chip (Amlogic S905Y4). On another box ktv-ui falls back to the normal way.
 - During a film the glass is see-through but doesn't bend the picture: films lie in protected memory, which this project leaves alone.
-- Tests: `node tools/check.js`, `check-api.js`, `check-player.js`, `check-taste.js`; `build.sh` in each Rust folder runs its own.
+- Tests: `node tools/check.js`, `check-api.js`, `check-player.js`, `check-taste.js`; `python tools/check-phone.py` for the phone page (needs
+  `playwright install webkit`); `build.sh` in each Rust folder runs its own.
 
 ## Who wrote this
 
