@@ -6,7 +6,7 @@ From a provider's web page to glass drawn on a graphics chip nobody was using. A
 
 | When | What was on the TV | Drawn by |
 |---|---|---|
-| Before | The provider's own portal (Stalker 5.6.10): a web page made for 1280 × 720, stretched to a 4K TV. The owner called it "a very old interface". | Browser |
+| Before | The provider's own portal (Ministra, also called Stalker, 5.6.10): a web page made for 1280 × 720, stretched to a 4K TV. The owner called it "a very old interface". | Browser |
 | 27 Oct 2026, morning | A first own start page: a nature photo, a clock, Continue Watching and a dock with Live TV, Movies and Series. | Browser |
 | 27 Oct, midday | Home with a large picture and rows of posters, a two-hour TV guide, search, channel numbers, at 1920 × 1080. All animation taken out, because it lagged. | Browser |
 | 26 Dec, night | The same layout, now moving: a drop of glass slides between the buttons and pages fade into each other. The selected item was still a solid white block. | Graphics chip |
