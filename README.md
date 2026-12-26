@@ -15,6 +15,19 @@ The focus is a piece of clear glass. While it moves it stretches, and it bends a
 
 **The full story, from the first black screenshot to the unused display layer: [docs/HOW-IT-WAS-BUILT.md](docs/HOW-IT-WAS-BUILT.md)**
 
+## Have another box? Let an AI look at it
+
+This is not an app you download. It is code, plus a guide for an AI coding agent: [AGENTS.md](AGENTS.md). The agent looks at your box, decides which
+parts fit, and changes the code for it.
+
+1. Get this repo on a computer in the same network as your box: `git clone https://github.com/kartikeytilavat6819-bot/ktv-mag544`
+2. Open the folder in Claude Code or another coding agent.
+3. Say: *"Read AGENTS.md. I want this home screen on my box. Look first, tell me what is possible, and ask me before you change anything."*
+
+You need a way into the box, normally SSH as root. **So far it has run on one model, the MAG544w3.** On another one the agent has real work to do, and
+some boxes will not allow it: locked ones, and Android, Samsung or LG, where it would have to become a new app. If you try, please
+[open an issue](https://github.com/kartikeytilavat6819-bot/ktv-mag544/issues) and say how it went.
+
 ## Measured on one MAG544w3
 
 | What | Before | Now |
@@ -66,7 +79,7 @@ cd ktv-ui && cargo build --release && cd ..
 
 Copy `libEGL.dll`, `libGLESv2.dll` and `d3dcompiler_47.dll` from any Chromium folder into `ktv-ui/target/release`, then `python demo/demo.py engine out/`.
 
-## Install
+## Install on a MAG544w3
 
 > This replaces the start page of a box as root, and it has been installed on exactly one box: a MAG544w3 with firmware 2.20.05-pub-544, on top of
 > earlier versions of itself. A first install by somebody else is untested. Expect to fix something, and do the backup in step 2.

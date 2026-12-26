@@ -1,4 +1,4 @@
-"""Run a shell command on the MAG box over SSH: python stb.py "cmd"  (copy: stb.py put LOCAL REMOTE | get REMOTE LOCAL)"""
+"""Run a shell command on the MAG box over SSH: python stb.py "cmd"  (copy: stb.py put LOCAL REMOTE | get REMOTE LOCAL;  run a script from here on the box: stb.py run SCRIPT)"""
 import os, subprocess, sys, tempfile
 
 HOST, USER, PW = os.environ.get("KTV_BOX") or sys.exit("set KTV_BOX to the box's address and KTV_PASS to its root password"), "root", os.environ.get("KTV_PASS", "")
@@ -18,6 +18,8 @@ if a[0] == "put":
     cmd = ["scp", "-O", "-r", *OPTS, a[1], f"{USER}@{HOST}:{a[2]}"]
 elif a[0] == "get":
     cmd = ["scp", "-O", "-r", *OPTS, f"{USER}@{HOST}:{a[1]}", a[2]]
+elif a[0] == "run":
+    cmd = ["ssh", *OPTS, f"{USER}@{HOST}", "sh -s"]
 else:
     cmd = ["ssh", *OPTS, f"{USER}@{HOST}", a[0]]
-sys.exit(subprocess.run(cmd, env=env, stdin=subprocess.DEVNULL).returncode)
+sys.exit(subprocess.run(cmd, env=env, stdin=open(a[1], "rb") if a[0] == "run" else subprocess.DEVNULL).returncode)
