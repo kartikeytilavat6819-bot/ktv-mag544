@@ -7,7 +7,7 @@ This project draws the whole home screen on that chip: four small Rust programs,
 
 ![Before and after](docs/pictures/before-after.jpg)
 
-*Both sides show the same made-up catalogue with free photos. You can draw these pictures yourself, see "Try it without the box".*
+*Left: the box's original interface, the portal's own page running in a browser on a PC. Right: `ktv-ui`. Both show the same made-up catalogue with free photos. You can draw the right side yourself, see "Try it without the box".*
 
 The focus is a piece of clear glass. While it moves it stretches, and it bends and mirrors the letters it passes over:
 

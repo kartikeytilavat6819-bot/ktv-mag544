@@ -6,15 +6,30 @@ From a provider's web page to glass drawn on a graphics chip nobody was using. A
 
 | When | What was on the TV | Drawn by |
 |---|---|---|
-| Before | The provider's own portal: a web page made for 1280 × 720, stretched to a 4K TV. The owner called it "a very old interface". | Browser |
+| Before | The provider's own portal (Stalker 5.6.10): a web page made for 1280 × 720, stretched to a 4K TV. The owner called it "a very old interface". | Browser |
 | 27 Oct 2026, morning | A first own start page: a nature photo, a clock, Continue Watching and a dock with Live TV, Movies and Series. | Browser |
 | 27 Oct, midday | Home with a large picture and rows of posters, a two-hour TV guide, search, channel numbers, at 1920 × 1080. All animation taken out, because it lagged. | Browser |
 | 26 Dec, night | The same layout, now moving: a drop of glass slides between the buttons and pages fade into each other. The selected item was still a solid white block. | Graphics chip |
 | 26 Dec, day | Real glass: selected items, rows, guide cells and buttons are clear glass with lit edges, and backgrounds keep the colours of the picture. | Graphics chip, straight to the display |
 
-No picture of the provider's page was kept, so that row is words only. Compare the last browser version with today:
+The first row and the last row, side by side:
 
-![Before and after](pictures/before-after.jpg)
+![The original portal and today](pictures/before-after.jpg)
+
+*The left side is not a photo of the TV: the screenshot from October was not kept. It is the portal's own page, with its own pictures and its standard theme, running in Chromium on a PC
+and fed a made-up catalogue. The menu entries are the software's defaults; the provider's own choice may have been different. The empty boxes play the channel on a real box.*
+
+What changed between those two columns:
+
+1. **Finding a film:** a list of names with one poster at a time became a wall of posters.
+2. **Home:** a menu you had to walk through became a page that starts with what you were watching.
+3. **Live TV:** what is on now is written on every channel, not only on the selected one.
+4. **Remote:** a bar of four coloured buttons and two side panels became one menu at the top, used with the arrow keys.
+5. **Sharpness:** drawn at 1920 × 1080 in place of 1280 × 720.
+
+And the last browser version next to today:
+
+![The browser version and today](pictures/browser-vs-chip.jpg)
 
 *Made-up catalogue, free photos, drawn on a PC: on the left the page draws itself in Chromium, on the right `ktv-ui` does it.*
 
